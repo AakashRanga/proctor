@@ -1,0 +1,25 @@
+1. Install Node JS:
+node -v
+npm -v
+
+2. Install LiveKit Server (Binary):
+https://github.com/livekit/livekit/releases
+
+Run:
+livekit-server --config livekit.yaml
+
+Generate LiveKit API Keys:
+livekit-server generate-keys
+
+You'll get - 
+API_KEY=LK_xxxx
+API_SECRET=SK_xxxx
+
+ENV CONFIG
+.env :
+LIVEKIT_API_KEY=LK_xxxxx
+LIVEKIT_API_SECRET=SK_xxxxx
+LIVEKIT_URL=wss://your-livekit-domain:7880
+PORT=3000
+
+

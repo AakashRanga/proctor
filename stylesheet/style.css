@@ -1,0 +1,18 @@
+/* Optional: style buttons and sidebar links */
+.nav-link {
+    color: #333;
+    border-radius: 0.375rem;
+    transition: background 0.2s, color 0.2s;
+}
+.nav-link:hover {
+    background: #f0f0f0;
+    color: #0d6efd;
+}
+
+.btn-outline-primary {
+    transition: background 0.2s, color 0.2s;
+}
+.btn-outline-primary:hover {
+    background: #0d6efd;
+    color: #fff;
+}

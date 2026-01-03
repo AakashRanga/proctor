@@ -1,0 +1,10 @@
+keys:
+  APIxEQE7pNWMEMC: 4fQ2dtf0uIYWZU1TmfwTNk9M2sA5nycAsKFAYqLagXxB
+
+rtc:
+  port_range_start: 50000
+  port_range_end: 50100
+  use_external_ip: true
+
+bind_addresses:
+  - 0.0.0.0

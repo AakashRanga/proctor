@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Student Profile Grid</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-[#111318] dark:text-white font-display">
+    <div class="flex min-h-screen w-full flex-row overflow-hidden">
+        <!-- Sidebar -->
+        <aside
+            class="hidden w-72 flex-col border-r border-[#dbdfe6] dark:border-gray-800 bg-white dark:bg-[#161e2d] lg:flex shrink-0">
+            <div class="flex h-full flex-col justify-between p-6">
+                <div class="flex flex-col gap-8">
+                    <!-- Logo -->
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white">
+                            <span class="material-symbols-outlined">school</span>
+                        </div>
+                        <h1 class="text-xl font-bold tracking-tight text-[#111318] dark:text-white">EduManager</h1>
+                    </div>
+                    <!-- Navigation -->
+                    <nav class="flex flex-col gap-2">
+                        <a class="flex items-center gap-3 rounded-xl px-3 py-3 text-[#616f89] dark:text-gray-400 hover:bg-background-light dark:hover:bg-gray-800 hover:text-[#111318] dark:hover:text-white transition-colors"
+                            href="#">
+                            <span class="material-symbols-outlined">dashboard</span>
+                            <span class="text-sm font-medium">Dashboard</span>
+                        </a>
+                        <a class="flex items-center gap-3 rounded-xl bg-primary/10 px-3 py-3 text-primary transition-colors"
+                            href="#">
+                            <span class="material-symbols-outlined fill-1">group</span>
+                            <span class="text-sm font-medium">Students</span>
+                        </a>
+                        <a class="flex items-center gap-3 rounded-xl px-3 py-3 text-[#616f89] dark:text-gray-400 hover:bg-background-light dark:hover:bg-gray-800 hover:text-[#111318] dark:hover:text-white transition-colors"
+                            href="#">
+                            <span class="material-symbols-outlined">school</span>
+                            <span class="text-sm font-medium">Faculty</span>
+                        </a>
+                        <a class="flex items-center gap-3 rounded-xl px-3 py-3 text-[#616f89] dark:text-gray-400 hover:bg-background-light dark:hover:bg-gray-800 hover:text-[#111318] dark:hover:text-white transition-colors"
+                            href="#">
+                            <span class="material-symbols-outlined">menu_book</span>
+                            <span class="text-sm font-medium">Courses</span>
+                        </a>
+                        <a class="flex items-center gap-3 rounded-xl px-3 py-3 text-[#616f89] dark:text-gray-400 hover:bg-background-light dark:hover:bg-gray-800 hover:text-[#111318] dark:hover:text-white transition-colors"
+                            href="#">
+                            <span class="material-symbols-outlined">calendar_month</span>
+                            <span class="text-sm font-medium">Schedule</span>
+                        </a>
+                    </nav>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <a class="flex items-center gap-3 rounded-xl px-3 py-3 text-[#616f89] dark:text-gray-400 hover:bg-background-light dark:hover:bg-gray-800 hover:text-[#111318] dark:hover:text-white transition-colors"
+                        href="#">
+                        <span class="material-symbols-outlined">settings</span>
+                        <span class="text-sm font-medium">Settings</span>
+                    </a>
+                    <a class="flex items-center gap-3 rounded-xl px-3 py-3 text-[#616f89] dark:text-gray-400 hover:bg-background-light dark:hover:bg-gray-800 hover:text-[#111318] dark:hover:text-white transition-colors"
+                        href="#">
+                        <span class="material-symbols-outlined">logout</span>
+                        <span class="text-sm font-medium">Logout</span>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex flex-1 flex-col overflow-y-auto bg-background-light dark:bg-background-dark h-screen relative">
+           
+            <div class="w-full max-w-[1200px] mx-auto p-4 md:p-8 flex flex-col gap-6">
+                <!-- Page Heading Section -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div class="flex flex-col gap-2">
+                        <h1
+                            class="text-[#111318] dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">
+                            Student Directory</h1>
+                        <p class="text-[#616f89] dark:text-gray-400 text-base font-normal">Manage student profiles,
+                            academic records, and enrollment status.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button
+                            class="flex items-center justify-center gap-2 bg-primary hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-medium transition-colors shadow-sm shadow-blue-200 dark:shadow-none">
+                            <span class="material-symbols-outlined text-[20px]">add</span>
+                            <span>Add Student</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Search and Filters Bar -->
+                <div
+                    class="flex flex-col lg:flex-row gap-4 items-center bg-white dark:bg-[#161e2d] p-3 rounded-2xl border border-[#dbdfe6] dark:border-gray-800 shadow-sm sticky top-0 lg:static z-10 w-full">
+                    <!-- Search Input -->
+                    <label
+                        class="flex flex-1 items-center gap-3 px-3 py-2 bg-[#f0f2f4] dark:bg-gray-800 rounded-xl w-full">
+                        <span class="material-symbols-outlined text-[#616f89]">search</span>
+                        <input
+                            class="w-full bg-transparent border-none focus:ring-0 text-[#111318] dark:text-white placeholder-[#616f89] text-sm"
+                            placeholder="Search by name, ID, or major..." type="text" />
+                    </label>
+                    <!-- Filter Chips -->
+                    <div class="flex gap-2 overflow-x-auto w-full lg:w-auto pb-1 lg:pb-0 scrollbar-hide">
+                        <button
+                            class="flex h-10 shrink-0 items-center gap-2 rounded-xl border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-transparent px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                            <span class="text-sm font-medium text-[#111318] dark:text-white">Year: All</span>
+                            <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+                        </button>
+                        <button
+                            class="flex h-10 shrink-0 items-center gap-2 rounded-xl border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-transparent px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                            <span class="text-sm font-medium text-[#111318] dark:text-white">Major: CS</span>
+                            <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+                        </button>
+                        <button
+                            class="flex h-10 shrink-0 items-center gap-2 rounded-xl border border-[#dbdfe6] dark:border-gray-700 bg-white dark:bg-transparent px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                            <span class="text-sm font-medium text-[#111318] dark:text-white">Status: Active</span>
+                            <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+                        </button>
+                        <button
+                            class="flex h-10 shrink-0 items-center gap-2 rounded-xl border border-dashed border-[#dbdfe6] dark:border-gray-700 text-[#616f89] hover:text-primary hover:border-primary px-3 transition-colors">
+                            <span class="material-symbols-outlined">filter_list</span>
+                            <span class="text-sm font-medium">More</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Grid Layout (4 rows x 3 cols = 12 items) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <!-- Student Card 1 -->
+                    <div
+                        class="group relative flex flex-col gap-4 rounded-2xl border border-[#dbdfe6] dark:border-gray-800 bg-white dark:bg-[#161e2d] p-5 hover:border-primary/50 hover:shadow-lg dark:hover:shadow-none hover:shadow-primary/5 transition-all duration-300">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-center bg-no-repeat bg-cover rounded-full h-16 w-16 shadow-inner"
+                                data-alt="Portrait of Alex Johnson, male student"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBHXl4MeKCgX-VGemf7t67-uvsCaGYMq4mLRup_TlTGYnb9TC1nJjacn7enQcfabDnMLITuuKTeIvW3oFIaveH0ht5ZpDNwmBgiC7Yo5sWIXcRO6rvMJcF8hRecX8G74bWmW02Y6y8EIS2L0518rzc-_4zCByj96A2SRj111XkWgkD-wLiwullcd_I3itPX7yPAK4ADDLMKaoecY2hvefMApi8kfvI5w57WI457gb5juzr6NjZoGO61oXKsPU96AfcPHarW9N8BCw");'>
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Active</span>
+                        </div>
+                        <div>
+                            <h3
+                                class="text-lg font-bold text-[#111318] dark:text-white group-hover:text-primary transition-colors">
+                                Alex Johnson</h3>
+                            <p class="text-sm text-[#616f89] dark:text-gray-400">ID: 849201</p>
+                        </div>
+                        <div class="flex flex-col gap-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Major</span>
+                                <span class="font-medium dark:text-gray-300">Computer Science</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Year</span>
+                                <span class="font-medium dark:text-gray-300">Junior</span>
+                            </div>
+                        </div>
+                        <button
+                            class="mt-2 w-full rounded-lg bg-[#f0f2f4] dark:bg-gray-800 py-2 text-sm font-medium text-[#111318] dark:text-white hover:bg-primary hover:text-white transition-colors">View
+                            Profile</button>
+                    </div>
+                    <!-- Student Card 2 -->
+                    <div
+                        class="group relative flex flex-col gap-4 rounded-2xl border border-[#dbdfe6] dark:border-gray-800 bg-white dark:bg-[#161e2d] p-5 hover:border-primary/50 hover:shadow-lg dark:hover:shadow-none hover:shadow-primary/5 transition-all duration-300">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-center bg-no-repeat bg-cover rounded-full h-16 w-16 shadow-inner"
+                                data-alt="Portrait of Sarah Williams, female student"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCSLq1nPFrxo6vsoTtyONaoElFBEAYOge7Olq28C5Afzdpv_OS_hMHNjYDiL5q42cNvR8SikhZ7-KsICn_TzYFYzJahOMWMChb4RfpJn3GUR44TvBsGZ2fSnKXnXtFpyPuO_tMNqAOa9arN_Ckq0q0ehFwLIaGHVMEVPMv3mfSgnORGmL00-T7LJW9pqY0HpOBmqatixsw8IMiR9LyLdiutS3uAb6sW_Bvm8qAtGAkuKecrq1ywlvM1MhPeHES1Bn6OsgnxJ98AUg");'>
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Active</span>
+                        </div>
+                        <div>
+                            <h3
+                                class="text-lg font-bold text-[#111318] dark:text-white group-hover:text-primary transition-colors">
+                                Sarah Williams</h3>
+                            <p class="text-sm text-[#616f89] dark:text-gray-400">ID: 928312</p>
+                        </div>
+                        <div class="flex flex-col gap-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Major</span>
+                                <span class="font-medium dark:text-gray-300">Mathematics</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Year</span>
+                                <span class="font-medium dark:text-gray-300">Senior</span>
+                            </div>
+                        </div>
+                        <button
+                            class="mt-2 w-full rounded-lg bg-[#f0f2f4] dark:bg-gray-800 py-2 text-sm font-medium text-[#111318] dark:text-white hover:bg-primary hover:text-white transition-colors">View
+                            Profile</button>
+                    </div>
+                    <!-- Student Card 3 -->
+                    <div
+                        class="group relative flex flex-col gap-4 rounded-2xl border border-[#dbdfe6] dark:border-gray-800 bg-white dark:bg-[#161e2d] p-5 hover:border-primary/50 hover:shadow-lg dark:hover:shadow-none hover:shadow-primary/5 transition-all duration-300">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-center bg-no-repeat bg-cover rounded-full h-16 w-16 shadow-inner"
+                                data-alt="Portrait of Michael Brown, male student"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA4R3hL8rvi-ngUO9NIIqnbe3V0VczVBFXf6gQRN9MSJGXOEKdHw6G7qqYbu8vRJ0jLSaFfLC5eYwwQShDdOUDiXqD3HpA-Y8PC3cy_cLOUG9Wzw6LW4btlM2YIUAD_VowwA9ZCQZa-sFHCZSX2KNdNDjDJRei0aZOEp1_U-CaeEHAFSsoEELNTf6KKULiryj38vp1Puo5br6ISiBJw2y5DCn9JpGIE3cPXdT49zRGdAaA3DuRkpI-JC2_ZAVLVEfV9DWqUQMyLAg");'>
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-yellow-50 dark:bg-yellow-900/30 px-2 py-1 text-xs font-medium text-yellow-800 dark:text-yellow-400 ring-1 ring-inset ring-yellow-600/20">Probation</span>
+                        </div>
+                        <div>
+                            <h3
+                                class="text-lg font-bold text-[#111318] dark:text-white group-hover:text-primary transition-colors">
+                                Michael Brown</h3>
+                            <p class="text-sm text-[#616f89] dark:text-gray-400">ID: 102934</p>
+                        </div>
+                        <div class="flex flex-col gap-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Major</span>
+                                <span class="font-medium dark:text-gray-300">Biology</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Year</span>
+                                <span class="font-medium dark:text-gray-300">Freshman</span>
+                            </div>
+                        </div>
+                        <button
+                            class="mt-2 w-full rounded-lg bg-[#f0f2f4] dark:bg-gray-800 py-2 text-sm font-medium text-[#111318] dark:text-white hover:bg-primary hover:text-white transition-colors">View
+                            Profile</button>
+                    </div>
+                    <!-- Student Card 4 -->
+                    <div
+                        class="group relative flex flex-col gap-4 rounded-2xl border border-[#dbdfe6] dark:border-gray-800 bg-white dark:bg-[#161e2d] p-5 hover:border-primary/50 hover:shadow-lg dark:hover:shadow-none hover:shadow-primary/5 transition-all duration-300">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-center bg-no-repeat bg-cover rounded-full h-16 w-16 shadow-inner"
+                                data-alt="Portrait of Emily Davis, female student"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC3iHsGNJ98pa0NW5NvY3oCdXqvsYCMFlzWnbiElaUWtOAAKpNdWXylZ0rBVmL7cE5OHN3UKpDkFpsOnW7smZPsayfSk-e0bL33rkhN4TOfA4WXNsfEObbJlp5alJK0djnff36AW-nILCx8o9czPU6v9Y6eReXnzlejgusv4hlncA3d2xmozJYjM2XXAUxxy9UjE59r7eiFOl1qpw4YC9my0Ko0rHeHxhROyznZ73SVrq38s2pmZRtHYiITjWITT1j0obo8u87wWA");'>
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Active</span>
+                        </div>
+                        <div>
+                            <h3
+                                class="text-lg font-bold text-[#111318] dark:text-white group-hover:text-primary transition-colors">
+                                Emily Davis</h3>
+                            <p class="text-sm text-[#616f89] dark:text-gray-400">ID: 482109</p>
+                        </div>
+                        <div class="flex flex-col gap-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Major</span>
+                                <span class="font-medium dark:text-gray-300">English Lit</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Year</span>
+                                <span class="font-medium dark:text-gray-300">Sophomore</span>
+                            </div>
+                        </div>
+                        <button
+                            class="mt-2 w-full rounded-lg bg-[#f0f2f4] dark:bg-gray-800 py-2 text-sm font-medium text-[#111318] dark:text-white hover:bg-primary hover:text-white transition-colors">View
+                            Profile</button>
+                    </div>
+                    <!-- Student Card 5 -->
+                    <div
+                        class="group relative flex flex-col gap-4 rounded-2xl border border-[#dbdfe6] dark:border-gray-800 bg-white dark:bg-[#161e2d] p-5 hover:border-primary/50 hover:shadow-lg dark:hover:shadow-none hover:shadow-primary/5 transition-all duration-300">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-center bg-no-repeat bg-cover rounded-full h-16 w-16 shadow-inner"
+                                data-alt="Portrait of David Wilson, male student"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBwtNB1uK-YxMW_DC_SO0N98C2BDAnLDawrgdbX59Ogd4VLbCgBhd_qAoRwHzxSlo0gJmMOfvMrIBKaiEg-kkFm8PBZEEl0weUmFcmd0nzxWllrD-K0XJGPcyzhlwCEbO7gWGGx_5gabZHiaaQDiuL41mUEYRbEZb1IcXxk0F5hEtDAeESFSJhiiKogOEvegOOuNdNmGNBB9LeLZtKVw2f1pIVIdi1z6ycaoNQggj7LOfDE_AaoHS8jNqERrhx0Ndk4KLE_5dfR1A");'>
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Active</span>
+                        </div>
+                        <div>
+                            <h3
+                                class="text-lg font-bold text-[#111318] dark:text-white group-hover:text-primary transition-colors">
+                                David Wilson</h3>
+                            <p class="text-sm text-[#616f89] dark:text-gray-400">ID: 592301</p>
+                        </div>
+                        <div class="flex flex-col gap-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Major</span>
+                                <span class="font-medium dark:text-gray-300">History</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Year</span>
+                                <span class="font-medium dark:text-gray-300">Junior</span>
+                            </div>
+                        </div>
+                        <button
+                            class="mt-2 w-full rounded-lg bg-[#f0f2f4] dark:bg-gray-800 py-2 text-sm font-medium text-[#111318] dark:text-white hover:bg-primary hover:text-white transition-colors">View
+                            Profile</button>
+                    </div>
+                    <!-- Student Card 6 -->
+                    <div
+                        class="group relative flex flex-col gap-4 rounded-2xl border border-[#dbdfe6] dark:border-gray-800 bg-white dark:bg-[#161e2d] p-5 hover:border-primary/50 hover:shadow-lg dark:hover:shadow-none hover:shadow-primary/5 transition-all duration-300">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-center bg-no-repeat bg-cover rounded-full h-16 w-16 shadow-inner"
+                                data-alt="Portrait of Jessica Garcia, female student"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCIL8wt2PAaHvb4gInejc5RdHhyJO8yWUBAGX3zoW6UsUltAv5SmXFUTM7s4q1CKjfCpsJzdJFu-Fs3_aA4Xw8jP5M6jvvXSVTxi03Ko8_OVTyuFU-TK_4oejocF3bJPpI8cpahjLxZf3Cw2M0tPUitzsdYZDDj2f27pUo1TYLsrQJenA30Ta8GOU1ZTSvG-Yyv5fpKmynrWREiLPCFFx6cUU7RrC3luHBehhz4-q8o8deQ4gN2CSsdlV-ledzhPYBa_xPQcrW_4A");'>
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Active</span>
+                        </div>
+                        <div>
+                            <h3
+                                class="text-lg font-bold text-[#111318] dark:text-white group-hover:text-primary transition-colors">
+                                Jessica Garcia</h3>
+                            <p class="text-sm text-[#616f89] dark:text-gray-400">ID: 672190</p>
+                        </div>
+                        <div class="flex flex-col gap-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Major</span>
+                                <span class="font-medium dark:text-gray-300">Chemistry</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Year</span>
+                                <span class="font-medium dark:text-gray-300">Senior</span>
+                            </div>
+                        </div>
+                        <button
+                            class="mt-2 w-full rounded-lg bg-[#f0f2f4] dark:bg-gray-800 py-2 text-sm font-medium text-[#111318] dark:text-white hover:bg-primary hover:text-white transition-colors">View
+                            Profile</button>
+                    </div>
+                    <!-- Student Card 7 -->
+                    <div
+                        class="group relative flex flex-col gap-4 rounded-2xl border border-[#dbdfe6] dark:border-gray-800 bg-white dark:bg-[#161e2d] p-5 hover:border-primary/50 hover:shadow-lg dark:hover:shadow-none hover:shadow-primary/5 transition-all duration-300">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-center bg-no-repeat bg-cover rounded-full h-16 w-16 shadow-inner"
+                                data-alt="Portrait of Daniel Martinez, male student"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCM7TWDmGiDMRimLX-oliDEalpsKcxfWv94YxfSnYMwdTP51vfAM_iqS-BnCd_60GplQuFNpGNYKQJz8bVekuW_j-Bz8KneCbhPFOUo507m2-3ddk9qVkwnaLGFobabvpK4uGb2mK9pR5Cu2Dgyi1JuSf5P70M1_NLh6p-6AIp8LAcg5GMc45njhOkDuQ5UlNaNoFteYy7nrpLdRMJ5X28pywGKpHVORxv-PV427setUZUeTG8GdKSeVIt1YqfHDX6Yn5bu062gLw");'>
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-gray-100 dark:bg-gray-700 px-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-300 ring-1 ring-inset ring-gray-500/10">Leave</span>
+                        </div>
+                        <div>
+                            <h3
+                                class="text-lg font-bold text-[#111318] dark:text-white group-hover:text-primary transition-colors">
+                                Daniel Martinez</h3>
+                            <p class="text-sm text-[#616f89] dark:text-gray-400">ID: 382910</p>
+                        </div>
+                        <div class="flex flex-col gap-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Major</span>
+                                <span class="font-medium dark:text-gray-300">Fine Arts</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Year</span>
+                                <span class="font-medium dark:text-gray-300">Freshman</span>
+                            </div>
+                        </div>
+                        <button
+                            class="mt-2 w-full rounded-lg bg-[#f0f2f4] dark:bg-gray-800 py-2 text-sm font-medium text-[#111318] dark:text-white hover:bg-primary hover:text-white transition-colors">View
+                            Profile</button>
+                    </div>
+                    <!-- Student Card 8 -->
+                    <div
+                        class="group relative flex flex-col gap-4 rounded-2xl border border-[#dbdfe6] dark:border-gray-800 bg-white dark:bg-[#161e2d] p-5 hover:border-primary/50 hover:shadow-lg dark:hover:shadow-none hover:shadow-primary/5 transition-all duration-300">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-center bg-no-repeat bg-cover rounded-full h-16 w-16 shadow-inner"
+                                data-alt="Portrait of Lisa Rodriguez, female student"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC9ZwdsD5Z7Dqv9xf1sq-0KTfhk4OClDltVqgARvwQk5h93xOcr6LIuHW_VbxtM_FkRi-Pw4CXiqToWHjZqoW4qbI7aetUMxYjiaQPk1cnzyAbo-k6dr69F9ohlupEvWwZB5NyW0PcmTslZOf46-GAvhQ-wwFm8yzujute2O4t7W6IPUnGqUcFXk_L077yEP4MglwjpHQr9-Vs8unyvqIcdfP2z-wMsGsxbYj4ddO5dq5mF2KIPkJvlekRfVhpwwpA41cR8S8ZKsA");'>
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Active</span>
+                        </div>
+                        <div>
+                            <h3
+                                class="text-lg font-bold text-[#111318] dark:text-white group-hover:text-primary transition-colors">
+                                Lisa Rodriguez</h3>
+                            <p class="text-sm text-[#616f89] dark:text-gray-400">ID: 492021</p>
+                        </div>
+                        <div class="flex flex-col gap-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Major</span>
+                                <span class="font-medium dark:text-gray-300">Physics</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Year</span>
+                                <span class="font-medium dark:text-gray-300">Sophomore</span>
+                            </div>
+                        </div>
+                        <button
+                            class="mt-2 w-full rounded-lg bg-[#f0f2f4] dark:bg-gray-800 py-2 text-sm font-medium text-[#111318] dark:text-white hover:bg-primary hover:text-white transition-colors">View
+                            Profile</button>
+                    </div>
+                    <!-- Student Card 9 -->
+                    <div
+                        class="group relative flex flex-col gap-4 rounded-2xl border border-[#dbdfe6] dark:border-gray-800 bg-white dark:bg-[#161e2d] p-5 hover:border-primary/50 hover:shadow-lg dark:hover:shadow-none hover:shadow-primary/5 transition-all duration-300">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-center bg-no-repeat bg-cover rounded-full h-16 w-16 shadow-inner"
+                                data-alt="Portrait of James Anderson, male student"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHPMveIy7ZKW9YW6QV0cvDQm9IMF0Fk6qsHAj2C9R2mlFBDHYSW7Okrv65kC8gbht_2XEvUsTGBU-uKOGUOT8Qh3FhQifhYE0MBXsTTVqio6uozoQGG__G1Rh0zHMie8EeXJOBu2qnMGgOzz2lE072UZlgOcEeaOwdZQoHOAxM_zIe0xkU25atWM06pZ7g8jB_ilNexCeAD2TgpFLYhAYhWW_FvlZzQxCp96yRk23YwMEAHbU5EMH0fbm6_pldXfnqPyuWGnwx2A");'>
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Active</span>
+                        </div>
+                        <div>
+                            <h3
+                                class="text-lg font-bold text-[#111318] dark:text-white group-hover:text-primary transition-colors">
+                                James Anderson</h3>
+                            <p class="text-sm text-[#616f89] dark:text-gray-400">ID: 582199</p>
+                        </div>
+                        <div class="flex flex-col gap-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Major</span>
+                                <span class="font-medium dark:text-gray-300">Economics</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Year</span>
+                                <span class="font-medium dark:text-gray-300">Junior</span>
+                            </div>
+                        </div>
+                        <button
+                            class="mt-2 w-full rounded-lg bg-[#f0f2f4] dark:bg-gray-800 py-2 text-sm font-medium text-[#111318] dark:text-white hover:bg-primary hover:text-white transition-colors">View
+                            Profile</button>
+                    </div>
+                    <!-- Student Card 10 -->
+                    <div
+                        class="group relative flex flex-col gap-4 rounded-2xl border border-[#dbdfe6] dark:border-gray-800 bg-white dark:bg-[#161e2d] p-5 hover:border-primary/50 hover:shadow-lg dark:hover:shadow-none hover:shadow-primary/5 transition-all duration-300">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-center bg-no-repeat bg-cover rounded-full h-16 w-16 shadow-inner"
+                                data-alt="Portrait of Jennifer Thomas, female student"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAakP1PmXYFF0zKxnTtcwc4G1GqSWoRXp_Zf7TJoutxHa3ad1byX0Nyt6uTJA7Yq8oaFZIx0GTjqkf4XZTH3T5AF-uyyeURg4Xk-OP-pMULuq9hqn2W-1yUvLRwfmcQIPYgZZNFE9dIb38IJDbx50vbPg0lkX6ALrmM33BulLlohg8lgwq8GTtvcOD_N_FfUx037bhsrxRVT2k4UguU0uEEK0yM1OEaTp7se6yGRQwiuX--_DwX3U-uGiGkMXc1U9PL5sa2AGDiPA");'>
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Active</span>
+                        </div>
+                        <div>
+                            <h3
+                                class="text-lg font-bold text-[#111318] dark:text-white group-hover:text-primary transition-colors">
+                                Jennifer Thomas</h3>
+                            <p class="text-sm text-[#616f89] dark:text-gray-400">ID: 692344</p>
+                        </div>
+                        <div class="flex flex-col gap-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Major</span>
+                                <span class="font-medium dark:text-gray-300">Psychology</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Year</span>
+                                <span class="font-medium dark:text-gray-300">Senior</span>
+                            </div>
+                        </div>
+                        <button
+                            class="mt-2 w-full rounded-lg bg-[#f0f2f4] dark:bg-gray-800 py-2 text-sm font-medium text-[#111318] dark:text-white hover:bg-primary hover:text-white transition-colors">View
+                            Profile</button>
+                    </div>
+                    <!-- Student Card 11 -->
+                    <div
+                        class="group relative flex flex-col gap-4 rounded-2xl border border-[#dbdfe6] dark:border-gray-800 bg-white dark:bg-[#161e2d] p-5 hover:border-primary/50 hover:shadow-lg dark:hover:shadow-none hover:shadow-primary/5 transition-all duration-300">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-center bg-no-repeat bg-cover rounded-full h-16 w-16 shadow-inner"
+                                data-alt="Portrait of Robert Jackson, male student"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDfkNhaGQF958_H9pruQ0cFCo9B0a8h93bEEDfhLMC3yFJ-AJJ6LFaG6fQR8zOdmyW4zIixJB15aIPB7gLnZndZa8NL8z1A0oGoZOiFPIRJIdqhmz7C2GvG-Zxomg73vJw23q9ACo5XJYb9D_BqZJZKnltVDQSwc8rtkrr094XLR_AmS3smZ_8p3etk6YWZ-nEwtgvVKzmCt32xzieH8Q7WvScc22Sc_Yede5nwBLqCi7gTf2xEOczdWjkJMGH1XdGNhjlfaw9JyA");'>
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-red-50 dark:bg-red-900/30 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-400 ring-1 ring-inset ring-red-600/10">Suspended</span>
+                        </div>
+                        <div>
+                            <h3
+                                class="text-lg font-bold text-[#111318] dark:text-white group-hover:text-primary transition-colors">
+                                Robert Jackson</h3>
+                            <p class="text-sm text-[#616f89] dark:text-gray-400">ID: 710283</p>
+                        </div>
+                        <div class="flex flex-col gap-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Major</span>
+                                <span class="font-medium dark:text-gray-300">Sociology</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Year</span>
+                                <span class="font-medium dark:text-gray-300">Freshman</span>
+                            </div>
+                        </div>
+                        <button
+                            class="mt-2 w-full rounded-lg bg-[#f0f2f4] dark:bg-gray-800 py-2 text-sm font-medium text-[#111318] dark:text-white hover:bg-primary hover:text-white transition-colors">View
+                            Profile</button>
+                    </div>
+                    <!-- Student Card 12 -->
+                    <div
+                        class="group relative flex flex-col gap-4 rounded-2xl border border-[#dbdfe6] dark:border-gray-800 bg-white dark:bg-[#161e2d] p-5 hover:border-primary/50 hover:shadow-lg dark:hover:shadow-none hover:shadow-primary/5 transition-all duration-300">
+                        <div class="flex justify-between items-start">
+                            <div class="bg-center bg-no-repeat bg-cover rounded-full h-16 w-16 shadow-inner"
+                                data-alt="Portrait of Mary White, female student"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAG3d3tFmf_D47j5pZ5yHqegyfVplh0IabS6u3b7GGEhxf04JGcE00fiF0HunSX_FDNBaWlkeN_TZySXRgcBppQSV50pIQE-PKptOFYQvj8UeUe4B9XTaFv4JPfynhSgxZBXOKr-XQr913GX-2LYOJjlllmaaqZbZDNgoVHaYcUW0lT7ZfWZUXLoOshVbG-TjT1WjVkjXGvdLCtkC7-vFtnC13uSeOg8uKjmUVR5WLxPCGGLFw2GecEYQDlXvD3tieUhJOHK0fUpw");'>
+                            </div>
+                            <span
+                                class="inline-flex items-center rounded-full bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Active</span>
+                        </div>
+                        <div>
+                            <h3
+                                class="text-lg font-bold text-[#111318] dark:text-white group-hover:text-primary transition-colors">
+                                Mary White</h3>
+                            <p class="text-sm text-[#616f89] dark:text-gray-400">ID: 829104</p>
+                        </div>
+                        <div class="flex flex-col gap-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Major</span>
+                                <span class="font-medium dark:text-gray-300">Business Admin</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-[#616f89] dark:text-gray-500">Year</span>
+                                <span class="font-medium dark:text-gray-300">Sophomore</span>
+                            </div>
+                        </div>
+                        <button
+                            class="mt-2 w-full rounded-lg bg-[#f0f2f4] dark:bg-gray-800 py-2 text-sm font-medium text-[#111318] dark:text-white hover:bg-primary hover:text-white transition-colors">View
+                            Profile</button>
+                    </div>
+                </div>
+                <!-- Pagination Footer -->
+                <div class="flex items-center justify-between py-6 mt-4 border-t border-[#dbdfe6] dark:border-gray-800">
+                    <p class="text-sm text-[#616f89] dark:text-gray-400 hidden sm:block">
+                        Showing <span class="font-medium text-[#111318] dark:text-white">1</span> to <span
+                            class="font-medium text-[#111318] dark:text-white">12</span> of <span
+                            class="font-medium text-[#111318] dark:text-white">48</span> students
+                    </p>
+
+                    <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+                        <button
+                            class="p-2 rounded-lg border border-[#dbdfe6] dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-[#111318] dark:text-white disabled:opacity-50 disabled:cursor-not-allowed">
+                            <span class="material-symbols-outlined text-lg">chevron_left</span>
+                        </button>
+                        <button
+                            class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-white text-sm font-medium">1</button>
+                        <button
+                            class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 text-[#616f89] dark:text-gray-400 text-sm font-medium transition-colors">2</button>
+                        <button
+                            class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 text-[#616f89] dark:text-gray-400 text-sm font-medium transition-colors">3</button>
+                        <button
+                            class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 text-[#616f89] dark:text-gray-400 text-sm font-medium transition-colors">4</button>
+                        <button
+                            class="p-2 rounded-lg border border-[#dbdfe6] dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-[#111318] dark:text-white transition-colors">
+                            <span class="material-symbols-outlined text-lg">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

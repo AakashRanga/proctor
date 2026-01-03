@@ -1,0 +1,5 @@
+RUN Live 
+livekit-server.exe --config livekit.yaml --port 7880 --node-ip <your-public-ip>
+
+Local
+livekit-server.exe --config livekit.yaml --port 7880
